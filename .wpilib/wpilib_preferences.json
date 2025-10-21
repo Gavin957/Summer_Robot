@@ -1,0 +1,9 @@
+{
+  "enableCppIntellisense": true,
+  "currentLanguage": "cpp",
+  "projectYear": "2025",
+  "teamNumber": 61,
+  "projectVendorDeps": [
+    "Phoenix6-frc2025-latest.json"
+  ]
+}
