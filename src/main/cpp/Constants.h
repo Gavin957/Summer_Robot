@@ -66,8 +66,8 @@ namespace Constants {
     // Steering PID (software PID controlling the steer motor percent output)
     // Start small and use Phoenix Tuner / test to adjust.
     inline constexpr double kSteerP = 0.06;
-    inline constexpr double kSteerI = 0.0;
-    inline constexpr double kSteerD = 0.0;
+    inline constexpr double kSteerI = 0.01;
+    inline constexpr double kSteerD = 0.1;
 
     // Max output from steering PID to motor (helps protect gearboxes while tuning)
     inline constexpr double kSteerMaxOutput = 0.5;

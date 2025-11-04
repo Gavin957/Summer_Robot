@@ -60,7 +60,7 @@ def main():
         else:
             print("No target detected.")
 
-        time.sleep(0.2) #time between cycles adjust if program lags or too slow to read april tag
+        time.sleep(0.1) #time between cycles adjust if program lags or too slow to read april tag
 
 if __name__ == "__main__":
     main()

@@ -44,7 +44,7 @@ double absPos = GetAbsolutePositionDegrees();
 
 private:
   // hardware
-  ctre::phoenix6::hardware::TalonFX m_driveMotor;
+  ctre::phoenix6::hardware::TalonFX m_driveMotor; // error: no matching function for call to 'ctre::phoenix6::hardware::TalonFX::TalonFX()' 11 | ctre::phoenix6::hardware::TalonFX m_driveMotor;
   ctre::phoenix6::hardware::TalonFX m_steerMotor;
   ctre::phoenix6::hardware::CANcoder m_cancoder;
 

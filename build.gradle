@@ -14,7 +14,7 @@ deploy {
             // You can use getTeamOrDefault(team) instead of getTeamNumber if you
             // want to store a team number in this file.
             team = project.frc.getTeamNumber()
-            debug = project.frc.getDebugOrDefault(false)
+            debug = project.frc.getDebugOrDefault(false) //remember to change this later back to false 
 
             artifacts {
                 // First part is artifact name, 2nd is artifact type
@@ -55,7 +55,7 @@ model {
             if (includeDesktopSupport) {
                 targetPlatform wpi.platforms.desktop
             }
-
+//this needs be checked and maybe modfied check discord 
             sources.cpp {
                 source {
                     srcDir 'src/main/cpp'

@@ -18,6 +18,13 @@
 #include <units/angular_velocity.h>  // For radians_per_second_t
 #include <frc/smartdashboard/SmartDashboard.h>  // For PutString/PutNumber
 
+#include "Robot.h"
+
+
+int main() {
+    return frc::StartRobot<Robot>();
+}
+
 void Robot::RobotInit() {
    
     //m_pigeon.reset();  // Zeros to 0 (CW-positive)

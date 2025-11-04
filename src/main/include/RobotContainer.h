@@ -30,7 +30,7 @@ class RobotContainer {
       OperatorConstants::kDriverControllerPort};
 
   // The robot's subsystems are defined here...
-  ExampleSubsystem m_subsystem;
+  //ExampleSubsystem m_subsystem;
 
   void ConfigureBindings();
 };

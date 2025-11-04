@@ -8,15 +8,20 @@
 //#include "ctre/phoenix/motorcontrol/can/WPI_TalonSRX.h"
 //#include "ctre/phoenix/motorcontrol/ControlMode.h"
 //mutable ctre::phoenix6::hardware::core::CoreCANcoder m_cancoder;
-ctre::phoenix6::hardware::TalonFX m_driveMotor;
-  ctre::phoenix6::hardware::TalonFX m_steerMotor;
-  ctre::phoenix6::hardware::CANcoder m_cancoder; 
+//ctre::phoenix6::hardware::TalonFX m_driveMotor; //error: no matching function for call to 'ctre::phoenix6::hardware::TalonFX::TalonFX()' 11 | ctre::phoenix6::hardware::TalonFX m_driveMotor;
+  //ctre::phoenix6::hardware::TalonFX m_steerMotor; //no matching function for call to 'ctre::phoenix6::hardware::TalonFX::TalonFX()' 12 |   ctre::phoenix6::hardware::TalonFX m_steerMotor;
+  //ctre::phoenix6::hardware::CANcoder m_cancoder; // error: no matching function for call to 'ctre::phoenix6::hardware::CANcoder::CANcoder()'13 |   ctre::phoenix6::hardware::CANcoder m_cancoder;
+
+double SwerveModule::GetAbsolutePositionDegrees() {
+    // your implementation
+}
 
 static double NormalizeAngleDeg(double angle) {
   // normalize to [-180, 180)
   while (angle >= 180.0) angle -= 360.0;
   while (angle < -180.0) angle += 360.0;
   return angle;
+  //this is used for wheel turning 
 }
 
 SwerveModule::SwerveModule(int driveCanId, int steerCanId, int cancoderId, double angleOffsetDeg)
@@ -56,10 +61,10 @@ SwerveModule::SwerveModule(int driveCanId, int steerCanId, int cancoderId, doubl
 frc::SwerveModuleState SwerveModule::GetState()  {
   //ctre::phoenix6::hardware::core::CoreCANcoder m_cancoder; // not const
 
-units::degree_t angle = m_cancoder.GetAbsolutePosition().GetValue() - units::degree_t{m_angleOffsetDeg};
-  //double angleDeg = m_cancoder.GetAbsolutePosition().GetValueAsDouble()() - m_angleOffsetDeg; Replaced with line above
-  double angleDeg = NormalizeAngleDeg(angleDeg);
-
+// Just fixing complier erros this need later units::degree_t angle = m_cancoder.GetAbsolutePosition().GetValue() - units::degree_t{m_angleOffsetDeg};
+ double angleDeg;
+  //angleDeg = NormalizeAngleDeg(angleDeg);
+  
 
   // So return zero for speed here (or read the Falcon if you set up sensor conversions).
   return {units::meters_per_second_t{0.0}, frc::Rotation2d(units::degree_t(angleDeg))};
@@ -130,7 +135,7 @@ units::volt_t voltageOutput = normalizedOutput * 12_V;
 // Send to motor
 m_driveMotor.SetVoltage(voltageOutput);
 
-  double OUTPUT = speedMetersPerSecond / Constants::kMaxSpeedMetersPerSecond;
+  double out = speedMetersPerSecond / Constants::kMaxSpeedMetersPerSecond;
     // clamp to [-1,1]
    if (out > 1.0) out = 1.0;
    if (out < -1.0) out = -1.0;

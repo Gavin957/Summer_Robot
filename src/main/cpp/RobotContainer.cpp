@@ -7,7 +7,7 @@
 #include <frc2/command/button/Trigger.h>
 //#include <frc2/command/CommandJoystick.h>
 #include "commands/Autos.h"
-#include "commands/ExampleCommand.h"
+//#include "commands/ExampleCommand.h"
 #include <frc2/command/button/CommandXboxController.h>
 //frc2::CommandJoystick.h
 #include <frc2/command/button/CommandJoystick.h>
@@ -17,23 +17,24 @@ RobotContainer::RobotContainer() {
   // Initialize all of your commands and subsystems here
 
   // Configure the button bindings
-  ConfigureBindings();
+  //ConfigureBindings();
 }
 
 void RobotContainer::ConfigureBindings() {
   // Configure your trigger bindings here
 
   // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-  frc2::Trigger([this] {
+  /*frc2::Trigger([this] {
     return m_subsystem.ExampleCondition();
-  }).OnTrue(ExampleCommand(&m_subsystem).ToPtr());
+  }).OnTrue(ExampleCommand(&m_subsystem).ToPtr()); */
 
   // Schedule `ExampleMethodCommand` when the Joystick's B button is
   // pressed, cancelling on release.
   //m_driverController.Button().WhileTrue(m_subsystem.ExampleMethodCommand());
 }
+//For auto use this fuction 
 
-frc2::CommandPtr RobotContainer::GetAutonomousCommand() {
+//frc2::CommandPtr RobotContainer::GetAutonomousCommand() {
   // An example command will be run in autonomous
-  return autos::ExampleAuto(&m_subsystem);
-}
+  //return autos::ExampleAuto(&m_subsystem);
+//}
